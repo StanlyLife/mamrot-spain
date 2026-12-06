@@ -1,107 +1,45 @@
-import DevImageCopy from "../components/DevImageCopy";
 import type { Metadata } from "next";
-import { Geist, Playfair_Display } from "next/font/google";
-import "./globals.scss";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
-import WhatsAppBubble from "../components/WhatsAppBubble";
-import InstagramBubble from "../components/InstagramBubble";
-import SocialSidebar from "../components/SocialSidebar";
-import Script from "next/script";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
+import "./globals.scss";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
+const geistSans = localFont({
+  src: "../fonts/geist/geist-latin-variable.woff2",
+  variable: "--font-geist-sans", weight: "100 900", style: "normal",
+  display: "swap", adjustFontFallback: "Arial",
 });
 
-const playfair = Playfair_Display({
-  variable: "--font-luxury",
-  subsets: ["latin"],
-  style: ["normal"],
-  weight: ["400", "600", "700"],
-  display: "swap",
+const playfair = localFont({
+  src: "../fonts/playfair-display/playfair-display-latin-variable.woff2",
+  variable: "--font-luxury", weight: "400 900", style: "normal",
+  display: "swap", adjustFontFallback: "Times New Roman",
 });
+
+const title = "CarSpa Marbella | Permanently closed";
+const description = "CarSpa Marbella is permanently closed. Discover our next chapter at CarSpa Troms in Tromsø, Norway: carspatroms.no.";
 
 export const metadata: Metadata = {
-  title: "CarSpa Marbella | Wraps, PPF & Detailing",
-  description:
-    "Premium Wraps, Self-Healing PPF, Polishing and Ceramic Coating for all type of cars and boats across Marbella & Málaga.",
+  title,
+  description,
   metadataBase: new URL("https://www.carspamarbella.es"),
+  alternates: { canonical: "https://www.carspamarbella.es/" },
+  robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "CarSpa Marbella",
-    title: "CarSpa Marbella | Wraps, PPF & Detailing",
-    description:
-      "Premium Wraps, Self-Healing PPF, Polishing and Ceramic Coating for all type of cars and boats across Marbella & Málaga.",
-    images: [
-      {
-        url: "/mamrot/hero/hero-desktop-carspa-svr.webp",
-        width: 2252,
-        height: 1266,
-        alt: "CarSpa Marbella premium car wrap and detailing project",
-      },
-    ],
+    title,
+    description,
+    url: "https://www.carspamarbella.es/",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "CarSpa Marbella | Wraps, PPF & Detailing",
-    description:
-      "Premium Wraps, Self-Healing PPF, Polishing and Ceramic Coating for all type of cars and boats across Marbella & Málaga.",
-    images: ["/mamrot/hero/hero-desktop-carspa-svr.webp"],
-  },
+  twitter: { card: "summary", title, description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <head>
-        {/* Preconnect to Google Fonts for faster font loading */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        {/* Preconnect to CDN for faster image loading */}
-        <link rel="preconnect" href="https://mamrotspain.b-cdn.net" />
-        <link rel="dns-prefetch" href="https://mamrotspain.b-cdn.net" />
-        {/* Preload LCP image (hero video poster) */}
-        <link
-          rel="preload"
-          as="image"
-          href="https://mamrotspain.b-cdn.net/videos/vask-front-horisontal_placeholder.webp?width=1920&height=1080"
-          fetchPriority="high"
-        />
-      </head>
       <body className={`${geistSans.variable} ${playfair.variable}`}>
-        <DevImageCopy />
-        {/* Google Analytics */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-SQHZSKNE2Q"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-SQHZSKNE2Q');
-          `}
-        </Script>
-
-        <Header />
-        <div className="app-shell">{children}</div>
-        <Footer />
-        <WhatsAppBubble />
-        <InstagramBubble />
-        <SocialSidebar />
+        {children}
         <Analytics />
       </body>
     </html>
